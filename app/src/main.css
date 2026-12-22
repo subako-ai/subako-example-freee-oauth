@@ -1,0 +1,33 @@
+html,
+body,
+#root {
+	height: 100%;
+	margin: 0;
+}
+
+body {
+	font:
+		15px/1.5 system-ui,
+		sans-serif;
+	color-scheme: light dark;
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 0 1rem;
+}
+
+.thread {
+	flex: 1;
+	min-height: 0;
+}
+
+button {
+	align-self: flex-start;
+	padding: 0.5rem 1rem;
+	font: inherit;
+}
