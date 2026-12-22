@@ -1,5 +1,5 @@
 {
 	"abi": 1,
 	"name": "freee",
-	"description": "freee会計の事業所と取引を読みます。書き込みはしません。"
+	"description": "freee会計の事業所と、サインインした人の経費申請を読みます。書き込みはしません。"
 }

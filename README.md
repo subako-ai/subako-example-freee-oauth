@@ -6,7 +6,7 @@ A [Subako](https://subako.ai) agent that reads freee会計 through a Function, w
 
 | Directory | What it is |
 | --- | --- |
-| [`function/`](function/) | A Function with two read-only tools, `list_companies` and `list_deals`. It calls `fetch` with no credential. |
+| [`function/`](function/) | A Function with two read-only tools, `list_companies` and `list_my_expense_applications`. It calls `fetch` with no credential. |
 | [`app/server/`](app/server/main.ts) | A backend holding the Workspace API key: it starts and completes the freee connection, creates Sessions, and mints session tokens. |
 | [`app/src/`](app/src/main.tsx) | A React page: a "freeeと連携" button, then a chat with the agent. |
 
@@ -14,7 +14,8 @@ A [Subako](https://subako.ai) agent that reads freee会計 through a Function, w
 
 - Node.js 22 or later
 - [Subako CLI](https://github.com/subako-ai/subako-cli)
-- A freee account and an application created at [freee アプリストア](https://app.secure.freee.co.jp/developers/applications)
+- A freee会計 account on a plan with expense claims (経費精算): ベーシック or higher for a company, プレミアム for a sole proprietor
+- An application created at [freee アプリストア](https://app.secure.freee.co.jp/developers/applications)
 
 ## 1. Try it in the console
 
@@ -49,7 +50,9 @@ No app code is needed for this part.
    | ネットワーク | 許可した Host のみ: `api.freee.co.jp` |
    | Credential | `https://api.freee.co.jp` |
 
-5. **Run it.** Start a Session with the Vault and ask, for example, "今月の未決済の取引を教えて".
+5. **Run it.** Start a Session with the Vault and ask, for example, "自分が今月出した経費申請は、いまどうなっている？".
+
+`list_my_expense_applications` asks freee who signed in and always filters by that person's ID. The ID is not a tool input, so the model cannot ask for someone else's claims.
 
 ## 2. Run it from your own app
 
@@ -67,7 +70,7 @@ The app does what the console did, with the SDK: `vaults.startOAuth` and `vaults
    npm run dev           # the page, on http://localhost:5173
    ```
 
-4. Open `http://localhost:5173`, choose "freeeと連携", sign in at freee, and ask the agent about your deals.
+4. Open `http://localhost:5173`, choose "freeeと連携", sign in at freee, and ask the agent about your expense claims.
 
 The example has one fixed user (`demo-user` in `app/server/main.ts`). A real service takes the user from its own sign-in.
 
